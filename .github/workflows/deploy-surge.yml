@@ -1,0 +1,53 @@
+name: Deploy to Surge.sh
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: surge
+  cancel-in-progress: false
+
+env:
+  SURGE_DOMAIN: cein-orourke.surge.sh
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build for Surge
+        env:
+          SITE_URL: https://cein-orourke.surge.sh
+          BASE_PATH: /
+        run: npm run build
+
+      # Surge authenticates CI with SURGE_TOKEN only (current CLI ignores SURGE_LOGIN).
+      - name: Check Surge token
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          if [ -z "$SURGE_TOKEN" ]; then
+            echo "::error::Repository secret SURGE_TOKEN is not set. Add a Surge token (e.g. from 'surge tokens add --domain cein-orourke.surge.sh') as the SURGE_TOKEN secret."
+            exit 1
+          fi
+
+      - name: Deploy to Surge
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: npx --yes surge@0.59.0 ./dist "$SURGE_DOMAIN"
