@@ -18,17 +18,30 @@ const nav = [
 
 const experience = [
   {
-    dates: '01/2025 – Present',
+    dates: '07/2026 – Present',
+    title: 'Software Developer — BETI Project',
+    company: 'Volkswagen Group Digital Solutions',
+    meta: 'Automotive / Mobile Online Services',
+    bullets: [
+      'Integrating AI agents and skills into BETI to support automated testing and debugging of Mobile Online Services backends',
+      'Building a BETI AI triage PoC that analyses failed test cases, categorises the errors, and emails support when it detects a genuine backend error',
+      'Won the project hackathon by building, with OpenClaw, an agile Scrum team of AI agents that collaborated via Slack',
+    ],
+    tech: ['AI Agents', 'Multi-Agent Workflows', 'OpenClaw', 'Slack', 'Automated Testing', 'Mobile Online Services'],
+  },
+  {
+    dates: '01/2025 – 06/2026',
     title: 'Software Developer — IBM Maximo Project',
     company: 'Volkswagen Group Digital Solutions',
     meta: 'Automotive / Enterprise Asset Management',
     bullets: [
+      'Built the project’s full development infrastructure on Proxmox virtual machines, with playbook-based automation for updates and maintenance',
       'Automation scripts for testing, validation, and support workflows',
       'Functional and technical Maximo testing',
       'OpenShift monitoring with Grafana, Prometheus, and Loki',
       'Defect analysis and test coverage improvements',
     ],
-    tech: ['IBM Maximo', 'Python', 'Bash', 'OpenShift', 'Grafana', 'Prometheus', 'Loki', 'GitLab', 'Linux'],
+    tech: ['IBM Maximo', 'Proxmox', 'Python', 'Bash', 'OpenShift', 'Grafana', 'Prometheus', 'Loki', 'GitLab', 'Linux'],
   },
   {
     dates: '01/2024 – 12/2024',
@@ -79,6 +92,10 @@ const experience = [
 
 const skillGroups = [
   {
+    name: 'AI / Agentic Engineering',
+    items: ['AI Agent Orchestration', 'Multi-Agent Workflows', 'LLM-Assisted Development', 'Local LLM Hosting', 'OpenClaw', 'OpenCode', 'Ollama', 'LM Studio', 'Hermes'],
+  },
+  {
     name: 'Programming',
     items: ['Python', 'Bash', 'TypeScript', 'Java', 'PHP', 'C', 'C#', 'C++', 'SQL', 'JSON'],
   },
@@ -92,7 +109,7 @@ const skillGroups = [
   },
   {
     name: 'Infra / Monitoring',
-    items: ['Linux', 'Apache', 'Virtualisation', 'GitLab', 'OpenShift', 'Grafana', 'Prometheus', 'Loki'],
+    items: ['Linux', 'Apache', 'Virtualisation', 'Proxmox', 'GitLab', 'OpenShift', 'Grafana', 'Prometheus', 'Loki'],
   },
   {
     name: 'Databases',
@@ -148,10 +165,10 @@ const languages = [
         Céin O’Rourke
       </h1>
       <p class="mb-8 max-w-2xl text-lg leading-relaxed text-noir-muted">
-        Software Developer with experience in automotive software, API/E2E testing, ECU communication,
-        Linux-based test infrastructure, databases, Web-GUI development, automation scripting, and monitoring.
-        Practical background in requirements management, automated testing, simulation tooling, and maintaining
-        reliable 24/7 test-result systems.
+        Software Developer specialising in AI agent orchestration and multi-agent workflows with OpenClaw and
+        OpenCode, applying AI agents and skills to test automation, failure triage, and backend debugging, and running self-hosted local LLMs with Ollama, LM Studio, and Hermes. Practical background in
+        automotive software, API/E2E testing, Proxmox and Linux infrastructure, requirements management, simulation
+        tooling, and reliable 24/7 test-result systems and monitoring.
       </p>
       <div class="flex flex-wrap gap-3">
         <a class="btn-primary" href={cvPdf} download="Cein-ORourke-CV.pdf">
